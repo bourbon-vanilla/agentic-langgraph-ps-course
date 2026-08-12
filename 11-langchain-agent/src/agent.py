@@ -4,6 +4,8 @@ from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
+from langfuse import get_client
+from langfuse.langchain import CallbackHandler
 
 tavily_search_tool = TavilySearch(
     max_results=2,
@@ -29,8 +31,12 @@ llm = ChatOpenAI(
     api_key=os.environ["CUSTOM_OPENAI_API_KEY"],
 )
 
+# Initialize Langfuse client and callback handler
+get_client()
+langfuse_handler = CallbackHandler()
+
 agent = create_agent(
     model=llm,
     tools=tools,
     system_prompt=system_prompt,
-)
+).with_config({"callbacks": [langfuse_handler]})
