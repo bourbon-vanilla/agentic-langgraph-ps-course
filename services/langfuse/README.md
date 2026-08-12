@@ -23,15 +23,15 @@ The vscode config for langfuse MCP is
 
 ```json
 {
-    "servers": {
-        "langfuse": {
-            "type": "http",
-            "url": "http://host.docker.internal:3001/api/public/mcp",
-            "headers": {
-                "Authorization": "Basic cGstbGYtNTM0MzRhO............DEtYzMwYS00NG"
-            }
-        }
+  "servers": {
+    "langfuse": {
+      "type": "http",
+      "url": "http://langfuse-server:3000/api/public/mcp",
+      "headers": {
+        "Authorization": "Basic cGstbGYt.......5ZWMyYmM1NzI4Mw=="
+      }
     }
+  }
 }
 ```
 
