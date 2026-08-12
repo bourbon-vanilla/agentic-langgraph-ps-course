@@ -4,7 +4,7 @@ services:
     container_name: langfuse-server
     ports:
       - "${LANGFUSE_PORT}:3000"
-    environment:
+    environment: &langfuse-environment
       # Database
       - DATABASE_URL=postgres://postgres:${DATABASE_PASSWORD}@postgres:5432/postgres
       # Bind to all interfaces so requests can arrive via published host port and shared Docker networks.
@@ -18,21 +18,19 @@ services:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_AUTH=${REDIS_PASSWORD}
-      # Object storage settings for local self-hosted mode
-      # These are kept as explicit placeholders because Langfuse validates them at startup,
-      # but they do not require a MinIO service in this minimal compose stack.
-      - LANGFUSE_S3_EVENT_UPLOAD_BUCKET=local
+      # Object storage
+      - LANGFUSE_S3_EVENT_UPLOAD_BUCKET=langfuse
       - LANGFUSE_S3_EVENT_UPLOAD_REGION=auto
-      - LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID=local
-      - LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY=local
-      - LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT=http://localhost:9000
+      - LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID=${MINIO_ROOT_USER:-minio}
+      - LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY=${MINIO_ROOT_PASSWORD:-miniosecret}
+      - LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT=http://minio:9000
       - LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE=true
       - LANGFUSE_S3_EVENT_UPLOAD_PREFIX=events/
-      - LANGFUSE_S3_MEDIA_UPLOAD_BUCKET=local
+      - LANGFUSE_S3_MEDIA_UPLOAD_BUCKET=langfuse
       - LANGFUSE_S3_MEDIA_UPLOAD_REGION=auto
-      - LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID=local
-      - LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY=local
-      - LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT=http://localhost:9000
+      - LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID=${MINIO_ROOT_USER:-minio}
+      - LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY=${MINIO_ROOT_PASSWORD:-miniosecret}
+      - LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT=http://minio:9000
       - LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE=true
       - LANGFUSE_S3_MEDIA_UPLOAD_PREFIX=media/
       # ClickHouse connection (Required for v3)
@@ -48,9 +46,27 @@ services:
         condition: service_healthy
       clickhouse:
         condition: service_healthy
+      minio:
+        condition: service_healthy
     networks:
       - backend
       - agentic-net
+    restart: always
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:3.224.1
+    environment: *langfuse-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - backend
     restart: always
 
   postgres:
@@ -102,6 +118,25 @@ services:
       - backend
     restart: always
 
+  minio:
+    image: cgr.dev/chainguard/minio
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minio}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-miniosecret}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 1s
+      timeout: 5s
+      retries: 5
+      start_period: 1s
+    networks:
+      - backend
+    restart: always
+
 networks:
   backend:
     driver: bridge
@@ -112,3 +147,4 @@ networks:
 volumes:
   postgres_data:
   clickhouse_data:
+  minio_data:
