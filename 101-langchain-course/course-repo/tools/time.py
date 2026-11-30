@@ -1,5 +1,8 @@
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import HumanMessage
+from dotenv import load_dotenv
+
+load_dotenv(override=True)  # Load environment variables from .env file and override existing ones
 
 model = init_chat_model("gpt-6-luna")
 
@@ -17,7 +20,7 @@ messages = [
 response2 = model.invoke(messages)
 print(response2.content)
 
-# %% 
+# %%
 from datetime import datetime
 
 local_time = datetime.now()

@@ -1,10 +1,14 @@
 import os, asyncio
+from pathlib import Path
 # from datetime import datetime   
 # from langchain.agents import create_agent
+from dotenv import load_dotenv
 from langchain.tools import tool
 from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
 from deepagents import create_deep_agent
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 tavily_search_tool = TavilySearch(
     max_results=2,
