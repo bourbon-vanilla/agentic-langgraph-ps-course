@@ -1,0 +1,15 @@
+services:
+  neo4j:
+    image: neo4j:5.26.34-community-ubi10
+    container_name: neo4j
+    volumes:
+        - .vol/logs:/logs
+        - .vol/conf:/conf
+        - .vol/data:/data
+        - .vol/plugins:/plugins
+    environment:
+        - NEO4J_AUTH=neo4j/p@ssw0rd
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    restart: unless-stopped
