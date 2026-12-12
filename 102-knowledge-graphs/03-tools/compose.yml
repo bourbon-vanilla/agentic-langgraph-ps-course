@@ -9,6 +9,7 @@ services:
         - .vol/plugins:/plugins
     environment:
         - NEO4J_AUTH=neo4j/p@ssw0rd
+        - 'NEO4J_PLUGINS=["apoc"]'
     ports:
       - "7474:7474"
       - "7687:7687"
