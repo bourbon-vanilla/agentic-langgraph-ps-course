@@ -8,7 +8,7 @@ from langchain_openai import OpenAIEmbeddings
 import redis  # For caching
 import tiktoken  # For token counting
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 class RobustEmbeddingPipeline:
     def __init__(self, model_name="text-embedding-3-small", dimensions=256):

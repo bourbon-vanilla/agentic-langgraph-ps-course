@@ -8,7 +8,7 @@ import logging
 from typing import List
 
 # 1. SETUP & CONFIGURATION
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 logger.info("API URL: %s", os.getenv("OPENAI_API_BASE"))

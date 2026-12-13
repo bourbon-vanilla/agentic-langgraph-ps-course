@@ -3,10 +3,10 @@ services:
     image: neo4j:5.26.34-community-ubi10
     container_name: neo4j
     volumes:
-        - .vol/logs:/logs
-        - .vol/conf:/conf
-        - .vol/data:/data
-        - .vol/plugins:/plugins
+        - logs:/logs
+        - conf:/conf
+        - data:/data
+        - plugins:/plugins
     environment:
         - NEO4J_AUTH=neo4j/p@ssw0rd
         - 'NEO4J_PLUGINS=["apoc"]'
@@ -14,3 +14,9 @@ services:
       - "7474:7474"
       - "7687:7687"
     restart: unless-stopped
+
+volumes:
+  logs:
+  conf:
+  data:
+  plugins:
