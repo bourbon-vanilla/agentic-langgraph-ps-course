@@ -3,7 +3,7 @@ from typing import List, Dict
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 def generate_synthetic_qa(document_text: str, num_pairs: int = 5) -> List[Dict]:
     prompt = f"""

@@ -8,7 +8,7 @@ from your_pipeline import fetch_documents, clean_and_chunk, generate_embeddings,
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 default_args = {
     'owner': 'data_team',

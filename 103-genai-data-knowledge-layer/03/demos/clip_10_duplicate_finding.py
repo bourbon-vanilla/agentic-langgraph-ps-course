@@ -2,11 +2,8 @@ from zipfile import Path
 
 from fuzzywuzzy import fuzz
 import itertools
-from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
-
-def find_duplicate_entities(entities, threshold=85):
+def find_duplicate_entities(entities, threshold=70):
     """Find likely duplicate entities based on name similarity"""
     duplicates = []
     

@@ -8,7 +8,7 @@ from typing import List
 
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 # Initialize your LLM
 llm = ChatOpenAI(model="gpt-4o", temperature=0)

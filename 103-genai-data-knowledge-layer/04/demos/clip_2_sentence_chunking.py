@@ -5,7 +5,7 @@ from nltk.tokenize import sent_tokenize
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 def sentence_based_chunking(text, max_sentences=3):
     sentences = sent_tokenize(text)

@@ -2,7 +2,7 @@
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 def fixed_size_chunking(text, chunk_size=500, overlap=50):
     chunks = []

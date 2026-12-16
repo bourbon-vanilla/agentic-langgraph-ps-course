@@ -1,7 +1,7 @@
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 def recursive_chunking(text, separators=None, chunk_size=500):
     if separators is None:

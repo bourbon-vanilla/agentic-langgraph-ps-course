@@ -3,7 +3,7 @@ from typing import List, Dict
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 def enrich_chunks_with_metadata(document_title: str, content: str) -> List[Dict]:
     """
